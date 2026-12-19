@@ -48,8 +48,7 @@ public class PrestamoValidator {
     private static final Map<String, Long> PLAZOS_MAXIMOS = Map.of(
             "estudiante", 7L,
             "funcionario", 10L,
-            "docente", 14L
-    );
+            "docente", 14L);
 
     private final Set<String> catalogo;
 
@@ -128,8 +127,7 @@ public class PrestamoValidator {
             LocalDate fechaPrestamo,
             String tipoUsuario,
             boolean tipoValido,
-            List<ErrorValidacion> errores
-    ) {
+            List<ErrorValidacion> errores) {
         LocalDate fechaDevolucion = parsearFecha(fechaDevolucionStr);
         if (fechaDevolucion == null) {
             errores.add(new ErrorValidacion(CAMPO_FECHA_DEVOLUCION, MSG_FECHA_FORMATO));
@@ -159,9 +157,13 @@ public class PrestamoValidator {
                 return codigos;
             }
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
-                reader.readLine(); // omitir encabezado
+                boolean primeraLinea = true;
                 String linea;
                 while ((linea = reader.readLine()) != null) {
+                    if (primeraLinea) {
+                        primeraLinea = false;
+                        continue;
+                    }
                     String[] partes = linea.split(",", -1);
                     if (partes.length > 0 && !partes[0].isBlank()) {
                         codigos.add(partes[0].trim());
