@@ -32,10 +32,10 @@ curl -X POST http://localhost:8080/api/prestamos/validar \
 
 | Métrica | Antes | Después |
 | --- | --- | --- |
-| Bugs | 1 | |
-| Vulnerabilidades | 0 | |
-| Cobertura | 77.5% | |
-| Code Smells | 0 | |
+| Bugs | 1 | 0 |
+| Vulnerabilidades | 0 | 0 |
+| Cobertura | 77.5% | 78.1% |
+| Code Smells | 0 | 0 |
 
 ### Correcciones realizadas en `feature/SonarQube`
 
