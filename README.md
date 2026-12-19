@@ -32,13 +32,13 @@ curl -X POST http://localhost:8080/api/prestamos/validar \
 
 | Métrica | Antes | Después |
 | --- | --- | --- |
-| Bugs | | |
-| Vulnerabilidades | | |
-| Cobertura | | |
-| Code Smells | | |
+| Bugs | 1 | |
+| Vulnerabilidades | 0 | |
+| Cobertura | 77.5% | |
+| Code Smells | 0 | |
 
 ### Correcciones realizadas en `feature/SonarQube`
 
 | Commit | Problema reportado por SonarQube | Cambio realizado |
 | --- | --- | --- |
-| | | | 
+| b55dcf2 | Bug Major en `PrestamoValidator.java` (L162): `Use or store the value returned from "readLine" instead of throwing it away.` | Se leyó el archivo únicamente dentro del `while` y se omitió la primera línea con una bandera `primeraLinea` |
