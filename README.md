@@ -1,7 +1,6 @@
 # Tarea 3 - Ingeniería de Software
 
 * **Estudiante:** Joaquín Sobarzo
-* **Usuario de GitHub:** <tu-usuario>
 
 ## Ejemplo de uso con `curl`
 
